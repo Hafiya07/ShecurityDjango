@@ -3,6 +3,125 @@
 <head>
      <title>viewuser</title>
 </head>
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #fdecef, #f9c5d1, #f8b6c8);
+    margin: 0;
+    color: #6b1f38;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(to right, #f7b7c8, #f3a1ba);
+    padding: 14px 30px;
+    box-shadow: 0 6px 18px rgba(179, 58, 95, 0.35);
+}
+
+.navbar a {
+    color: #6b1f38;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.55);
+    padding: 8px 20px;
+    border-radius: 25px;
+    transition: 0.3s ease;
+}
+
+.navbar a:hover {
+    background: rgba(255, 255, 255, 0.75);
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+    margin: 30px 0;
+    color: #8b2f4b;
+    letter-spacing: 1px;
+}
+
+/* Table */
+table {
+    width: 95%;
+    margin: auto;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 14px 28px rgba(139, 47, 75, 0.35);
+}
+
+/* Table Header */
+thead {
+    background: linear-gradient(to right, #f6b3c4, #ee9bb2);
+    color: #6b1f38;
+}
+
+th, td {
+    padding: 13px;
+    text-align: center;
+    border: 1px solid #e7a9b8;
+    font-size: 14px;
+    color: #5a1d32;
+}
+
+/* Rows */
+tr:nth-child(even) {
+    background-color: rgba(253, 232, 238, 0.9);
+}
+
+tr:hover {
+    background-color: rgba(249, 205, 217, 0.95);
+}
+
+/* Buttons */
+button {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+    background: linear-gradient(to right, #f4a7ba, #e57f9c);
+    color: #5a1d32;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Add College Button */
+.college {
+    display: inline-block;
+    padding: 10px 26px;
+    background: linear-gradient(to right, #f8c0cf, #f3a7be);
+    color: #6b1f38;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 0.6px;
+    box-shadow: 0 8px 18px rgba(179, 58, 95, 0.35);
+    transition: 0.3s ease;
+}
+
+.college:hover {
+    background: linear-gradient(to right, #f3a7be, #ee93ad);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px rgba(179, 58, 95, 0.45);
+}
+
+.college:active {
+    transform: translateY(0);
+    box-shadow: 0 5px 12px rgba(179, 58, 95, 0.3);
+}
+
+</style>
 <body>
     <h2>view College</h2>
     <table border="1">
@@ -13,7 +132,8 @@
                 <th>Phone Number</th>
                 <th>Email</th>
                 <th>Address</th>
-                <th>         </th>
+     <th><a class="college" href="/AddCollegePage">Add</a>
+                      </th>
             </tr>
             {% for i in val %}
             <tr>
@@ -32,7 +152,6 @@
          <!--Add more rows as needed-->
 
     </table>
-    <a href="/AddCollegePage">Add</a>
 
 </body>
 </html>

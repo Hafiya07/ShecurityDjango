@@ -60,7 +60,7 @@ class LawyerTable(models.Model):
     Gender=models.CharField(max_length=15,null=True,blank=True)
     Qualification=models.CharField(max_length=100,null=True,blank=True)
 
-class TeacherTable(models.Model):
+class TeacherTable(models.Model): 
     login_id=models.ForeignKey(LoginTable,on_delete=models.CASCADE,null=True,blank=True)
     College_id=models.ForeignKey(CollegeTable,on_delete=models.CASCADE,null=True,blank=True)
     Name=models.CharField(max_length=100,null=True,blank=True)
@@ -88,10 +88,40 @@ class MentalHealthSupportTable(models.Model):
     Counsellor_id=models.ForeignKey(CounsellorTable,on_delete=models.CASCADE,null=True,blank=True)
     reason=models.CharField(max_length=1000,null=True,blank=True)
     reply=models.CharField(max_length=1000,null=True,blank=True)
-    date=models.DateField(null=True,blank=True)
+    # prefer = models.CharField(max_length=100, null=True, blank=True)
     status = models.CharField(max_length=100, null=True, blank=True)
+    date=models.DateTimeField(auto_now_add=True)
     
+class MentalChat(models.Model):
+    REQUEST_SIDE = (
+        ("user", "User"),
+        ("counsellor", "Counsellor"),
+    )
 
+    support_request = models.ForeignKey(
+        MentalHealthSupportTable,
+        on_delete=models.CASCADE,
+        related_name="messages"
+    )
+
+    sender = models.CharField(
+        max_length=20,
+        choices=REQUEST_SIDE
+    )
+
+    message = models.TextField()
+
+    timestamp = models.DateTimeField(auto_now_add=True)
+
+    is_read = models.BooleanField(default=False)
+
+    def __str__(self):
+        return f"{self.sender} → {self.support_request.id}"
+
+class ChatModel(models.Model):
+    USERID = models.ForeignKey(UserTable, on_delete=models.CASCADE, null=True, blank=True)
+    LAWYERID = models.ForeignKey(LawyerTable, on_delete=models.CASCADE, null=True, blank=True)
+    message  = models.TextField(null=True, blank=True)
 
     
 

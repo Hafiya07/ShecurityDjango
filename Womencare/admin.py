@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from Womencare.models import CollegeTable, ComplaintTable, CounsellorTable, EmergencyTable, FeedbackTable, LawyerTable, LocationTable, LoginTable, MentalHealthSupportTable, PoliceTable, TeacherTable, UserTable
+from Womencare.models import ChatModel, CollegeTable, ComplaintTable, CounsellorTable, EmergencyTable, FeedbackTable, LawyerTable, LocationTable, LoginTable, MentalChat, MentalHealthSupportTable, PoliceTable, TeacherTable, UserTable
 
 # Register your models here.
 admin.site.register(LoginTable)
@@ -15,5 +15,6 @@ admin.site.register(MentalHealthSupportTable)
 admin.site.register(PoliceTable)
 admin.site.register(TeacherTable)
 admin.site.register(UserTable)
+admin.site.register(ChatModel)
 
 

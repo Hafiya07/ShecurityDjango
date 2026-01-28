@@ -5,62 +5,109 @@
 
     <!-- Internal CSS -->
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f8;
-        }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #fdecef, #f9c5d1, #f8b6c8);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b1f38;
+}
 
-        h2 {
-            text-align: center;
-            color: #333;
-        }
+/* Form Container */
+form {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(10px);
+    padding: 35px 45px;
+    border-radius: 18px;
+    box-shadow: 0 18px 35px rgba(139, 47, 75, 0.35);
+    width: 420px;
+}
 
-        form {
-            width: 350px;
-            margin: 40px auto;
-            padding: 20px;
-            background-color: #ffffff;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
+/* Heading */
+h2 {
+    position: absolute;
+    top: 30px;
+    text-align: center;
+    color: #8b2f4b;
+    letter-spacing: 1px;
+}
 
-        label {
-            font-weight: bold;
-            color: #444;
-        }
+/* Labels */
+label {
+    font-weight: bold;
+    color: #6b1f38;
+    font-size: 14px;
+}
 
-        input, textarea {
-            width: 100%;
-            padding: 8px;
-            margin-top: 5px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
+/* Inputs & Textarea */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 10px 14px;
+    margin-top: 6px;
+    border-radius: 12px;
+    border: 1px solid #e7a9b8;
+    background: rgba(253, 232, 238, 0.9);
+    font-size: 14px;
+    color: #5a1d32;
+    outline: none;
+    transition: 0.3s ease;
+}
 
-        textarea {
-            resize: none;
-            height: 80px;
-        }
+textarea {
+    resize: none;
+    height: 80px;
+}
 
-        input[type="submit"] {
-            margin-top: 15px;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-        }
+/* Focus Effect */
+input:focus,
+textarea:focus {
+    border-color: #e57f9c;
+    box-shadow: 0 0 8px rgba(229, 127, 156, 0.45);
+}
 
-        input[type="submit"]:hover {
-            background-color: #0056b3;
-        }
+/* Submit Button */
+input[type="submit"] {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(to right, #f4a7ba, #e57f9c);
+    color: #5a1d32;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+input[type="submit"]:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    form {
+        width: 90%;
+        padding: 30px;
+    }
+}
+
     </style>
 </head>
 
 <body>
-    <h2>Register</h2>
+    <h2>
+        Add College
+    </h2>
 
-    <form action="/register" method="post">
+    <form method="post">
         <label for="name">Name:</label><br>
         <input type="text" id="name" name="name" required><br><br>
 

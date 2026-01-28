@@ -33,7 +33,14 @@ urlpatterns = [
 
    path('CounsellorRegisterPage', CounsellorRegisterPage.as_view(), name='CounsellorRegisterPage'),
    path('mentalhealthsupport', MentalHealthSupportPage.as_view(), name='mentalhealthsupport'),
-  
+   path('AcceptMental/<int:id>', AcceptMental.as_view(), name='AcceptMental'),
+   path('RejectMental/<int:id>', RejectMental.as_view(), name='RejectMental'),
+   path('replymental/<int:id>', ReplyView.as_view(), name='replymental'),
+    path("chatpage/<int:support_request_id>/", ChatScreen.as_view(), name="chat_page"),
+    path("chat/<int:support_request_id>/", MentalChatAPIView.as_view(), name="mental_chat"),
+    path('counsellorhome', CounsellorHome.as_view(), name='counsellorhome'),
+    path('counsellor-sessions', CounsellorSessions.as_view(), name='counsellor-sessions'),
+
 
 
    # //////////////////////////////// Api///////////////////////////////
@@ -52,5 +59,6 @@ urlpatterns = [
 
     path('complaints/', ComplaintAPIView.as_view(), name='complaints-api'),
     path('complaintsteacher/', ComplaintTeacherAPIView.as_view(), name='complaintsteacher'),
+    path('complaintslawyer/', ComplaintLawyerAPIView.as_view(), name='complaintslawyer'),
     path('feed/<int:id>', Feedbackapi.as_view())
 ]   

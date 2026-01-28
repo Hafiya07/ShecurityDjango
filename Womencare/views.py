@@ -1,10 +1,10 @@
 from django.http import HttpResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views import View
 from rest_framework import status
 
-from Womencare.form import CouncellorForm, PoliceForm
-from Womencare.serializer import BookingHsSerializer, BookingSerializer, CollegeSerializer, ComplaintSerializer, ComplaintsSerializer, CounsellorSerializer, EmergencySerializer, Feedbackser, LawyerSerializer, LoginSerializer, MentalHealthSupportSerializer, TeacherSerializer, UserSerializer
+from Womencare.form import CouncellorForm, PoliceForm, ReplyForm, collegeform
+from Womencare.serializer import BookingHsSerializer, BookingSerializer, CollegeSerializer, ComplaintSerializer, ComplaintsSerializer, CounsellorSerializer, EmergencySerializer, Feedbackser, LawyerSerializer, LoginSerializer, MentalChatSerializer, MentalHealthSupportSerializer, TeacherSerializer, UserSerializer
 from Womencare.models import *
 
 # Create your views here.
@@ -28,7 +28,7 @@ class Login_Page(View):
             if obj.Status=='admin':
                 return HttpResponse('''<script>alert("Wlcome back");window.location='/Admin_home'</script>''')
             elif obj.Status =='Counsellor':
-                return HttpResponse('''<script>alert("Wlcome back");window.location='/counsellorhomepage'</script>''')
+                return HttpResponse('''<script>alert("Wlcome back");window.location='/counsellorhome'</script>''')
     
             else:
                 return HttpResponse('''<script>alert("User not found");window.location='/'</script>''')
@@ -88,6 +88,11 @@ class userPage(View):
 class AddCollegePage(View):
     def get(self, request):
         return render(request, 'administration/addcollege.html')
+    def post(self,request):
+        c=collegeform(request.POST)
+        if c.is_valid():
+            c.save()
+            return redirect('/CollegePage')
     
 # /////////////////////////////////   ///////////////////////////////////////
     
@@ -103,10 +108,51 @@ class CounsellorRegisterPage(View):
             reg.save()
             return redirect('/')
     
+class ChatScreen(View):
+    def get(self, request, support_request_id):
+        # Get the support request details
+        support_request = get_object_or_404(MentalHealthSupportTable, id=support_request_id)
 
+        context = {
+            "support_request_id": support_request_id,
+            "c": support_request   # So you can access name, age, etc in template
+        }
+
+        return render(request, "counsellor/chat.html", context)
+    
 class MentalHealthSupportPage(View):
     def get(self, request):
-        return render(request,'counsellor/mentalhealthsupport.html')   
+        c = MentalHealthSupportTable.objects.filter(Counsellor_id__login_id__id = request.session['user_id'])
+        return render(request, 'counsellor/mentalhealthsupport.html',{'c':c})   
+    
+
+class AcceptMental(View):
+    def post(self,request,id):
+        c= MentalHealthSupportTable.objects.get(id=id)
+        c.status = "accepted"
+        c.save()
+        return redirect('/mentalhealthsupport')
+    
+        
+class RejectMental(View):
+    def post(self,request,id):
+        c= MentalHealthSupportTable.objects.get(id=id)
+        c.status = "rejected"
+        c.save()
+        return redirect('/mentalhealthsupport')
+    
+
+class ReplyView(View):
+    def post(self, request, id):
+        c = MentalHealthSupportTable.objects.get(id=id)
+        d = ReplyForm(request.POST, instance=c)
+        if d.is_valid():
+            d.save()
+            return redirect('/mentalhealthsupport')
+class CounsellorHome(View):
+    def get(self, request):
+        c = CounsellorTable.objects.get(login_id__id = request.session['user_id'])
+        return render(request, 'counsellor/Home.html',{'c':c})
 class DeleteCollege(View):
     def get(self,request,id):
         c=CollegeTable.objects.get(id=id)
@@ -126,7 +172,12 @@ class RejectCounsellor(View):
         c.login_id.Status='Rejected'
         c.login_id.save()
         return HttpResponse('''<script>alert('Counsellor Rejected successfully!');window.location='/viewcounsellor'</script>''')
-    
+class CounsellorSessions(View):
+    def get(self, request):
+        # Example: get sessions assigned to counsellor
+        sessions = MentalHealthSupportTable.objects.filter(Counsellor_id__id=request.session['user_id'])
+        return render(request, 'counsellor/sessions.html', {'sessions': sessions})
+
 class AcceptLawyer(View):
     def get(self,request,id):
         print("$$$$$$$$$$$$$$$$")
@@ -325,7 +376,7 @@ class BookCounsellor(APIView):
         c = MentalHealthSupportTable.objects.filter(login_id__login_id__id = lid) 
         ser = BookingHsSerializer(c, many=True)
         return Response(ser.data, status=HTTP_200_OK) 
- 
+  
 class GetAllMobileNumbers(APIView):
     def get(self, request, lid):
         emergency_contacts = EmergencyTable.objects.filter(USERID__login_id=lid)
@@ -340,6 +391,7 @@ class GetAllMobileNumbers(APIView):
             "police_numbers": list(police_contacts),
             "emergency_numbers": emergency_numbers,
         }
+        print("+++++++++++", data)
 
         return Response(data, status=HTTP_200_OK)
 
@@ -395,7 +447,7 @@ class ComplaintAPIView(APIView):
         if not complaint_id or not reply_text:
             return Response(
                 {"error": "Complaint ID and reply are required"},
-                status=status.HTTP_400_BAD_REQUEST,
+                status=status.HTTP_400_BAD_REQUEST, 
             )
 
         try:
@@ -455,6 +507,42 @@ class ComplaintTeacherAPIView(APIView):
 
 
 
+class ComplaintLawyerAPIView(APIView):
+    """
+    API to:
+    - GET: List all complaints
+    - POST: Send reply (only if complaint_type is 'police')
+    """
+
+    def get(self, request):
+        # Return all complaints
+        complaints = ComplaintTable.objects.filter(complaint_type="lawyer")
+        serializer = ComplaintsSerializer(complaints, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def post(self, request):
+        complaint_id = request.data.get("complaint_id")
+        reply_text = request.data.get("reply")
+        print(complaint_id, reply_text )
+
+        if not complaint_id or not reply_text:
+            return Response(
+                {"error": "Complaint ID and reply are required"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            complaint = ComplaintTable.objects.get(id=complaint_id)
+        except ComplaintTable.DoesNotExist:
+            return Response({"error": "Complaint not found"}, status=status.HTTP_404_NOT_FOUND)
+
+
+        complaint.Reply = reply_text
+        complaint.save()
+
+        return Response({"success": "Reply sent successfully"}, status=status.HTTP_200_OK)
+
+
 class Feedbackapi(APIView):
     def post(self, request, id):
         try:
@@ -470,3 +558,48 @@ class Feedbackapi(APIView):
             return Response({"success": "Feedback sent successfully"}, status=status.HTTP_200_OK)
         else:
             return Response(ser.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+from django.shortcuts import get_object_or_404
+from rest_framework.views import APIView
+from django.views.decorators.csrf import csrf_exempt
+from django.utils.decorators import method_decorator
+
+    
+from rest_framework.permissions import AllowAny
+from django.views.decorators.csrf import csrf_exempt
+from django.utils.decorators import method_decorator
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from django.shortcuts import get_object_or_404
+from .models import MentalChat, MentalHealthSupportTable
+
+@method_decorator(csrf_exempt, name='dispatch')
+class MentalChatAPIView(APIView):
+    authentication_classes = []  
+    permission_classes = [AllowAny]
+
+    def get(self, request, support_request_id):
+        support_request = get_object_or_404(MentalHealthSupportTable, id=support_request_id)
+        
+        messages = MentalChat.objects.filter(
+            support_request=support_request
+        ).order_by("timestamp")
+
+        serializer = MentalChatSerializer(messages, many=True)
+        return Response(serializer.data, status=200)
+
+    def post(self, request, support_request_id):
+        print('==============', request.data)
+        support_request = get_object_or_404(MentalHealthSupportTable, id=support_request_id)
+
+        sender = request.data.get("sender")
+        message = request.data.get("message")
+
+        chat = MentalChat.objects.create(
+            support_request=support_request,
+            sender=sender,
+            message=message
+        )
+
+        return Response(MentalChatSerializer(chat).data, status=201)

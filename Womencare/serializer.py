@@ -86,3 +86,12 @@ class Feedbackser(serializers.ModelSerializer):
     class Meta:
         model = FeedbackTable
         fields = '__all__'
+
+class MentalChatSerializer(serializers.ModelSerializer): 
+    class Meta:
+        model = MentalChat
+        fields = '__all__'
+class ChatSerializer(serializers.ModelSerializer): 
+    class Meta:
+        model = ChatModel
+        fields = '__all__'
