@@ -1,262 +1,181 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-   <a href="/mentalhealthsupport">Mental helth</a> 
-</body>
-</html> -->
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Counsellor Dashboard | SafeHer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            color: #333;
-        }
-        .container {
-            display: flex;
-            min-height: 100vh;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHECURITY | Admin Dashboard</title>
 
-        /* Sidebar */
-        .sidebar {
-            width: 280px;
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(12px);
-            padding: 30px 20px;
-            border-right: 1px solid rgba(255,255,255,0.2);
-        }
-        .logo {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-        .logo i {
-            font-size: 50px;
-            color: #fff;
-            background: linear-gradient(135deg, #8e44ad, #3498db);
-            padding: 20px;
-            border-radius: 50%;
-        }
-        .logo h2 {
-            color: white;
-            margin-top: 15px;
-            font-weight: 700;
-        }
-        .nav-menu {
-            list-style: none;
-        }
-        .nav-menu li {
-            margin-bottom: 12px;
-        }
-        .nav-menu a {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 14px 20px;
-            color: white;
-            text-decoration: none;
-            border-radius: 12px;
-            font-weight: 500;
-            transition: 0.3s;
-        }
-        .nav-menu a:hover, .nav-menu a.active {
-            background: rgba(255,255,255,0.25);
-            transform: translateX(8px);
-        }
-        .nav-menu a i {
-            font-size: 20px;
-        }
-        .logout {
-            margin-top: 60px;
-            border-top: 1px solid rgba(255,255,255,0.3);
-            padding-top: 20px;
-        }
-        .logout a {
-            color: #ff6b6b !important;
-        }
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:Segoe UI,sans-serif;
+    background:linear-gradient(to bottom,#fff1f2,#ffe5ea);
+    color:#5a3e36;
+    overflow-x:hidden;
+    
+        background-image: url(https://png.pngtree.com/background/20230304/original/pngtree-happy-international-women-s-day-march-8-vector-picture-image_2083501.jpg); 
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    height: 100vh;
+    
+}
 
-        /* Main Content */
-        .main-content {
-            flex: 1;
-            padding: 40px;
-            background: rgba(255, 255, 255, 0.95);
-        }
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-        }
-        .welcome h1 {
-            font-size: 28px;
-            color: #2c3e50;
-        }
-        .welcome p {
-            color: #7f8c8d;
-            font-size: 15px;
-        }
-        .profile-img {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #8e44ad, #3498db);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 24px;
-            font-weight: bold;
-        }
+/* FLOWER ANIMATION */
+.flowers{position:fixed;inset:0;pointer-events:none;z-index:0}
+.flower{
+    position:absolute;
+    bottom:-40px;
+    font-size:26px;
+    opacity:.35;
+    animation:float linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(0) rotate(0);opacity:0}
+    10%{opacity:.4}
+    100%{transform:translateY(-120vh) rotate(360deg);opacity:0}
+}
+.flower:nth-child(1){left:10%;animation-duration:14s}
+.flower:nth-child(2){left:30%;animation-duration:18s}
+.flower:nth-child(3){left:50%;animation-duration:16s}
+.flower:nth-child(4){left:70%;animation-duration:20s}
+.flower:nth-child(5){left:90%;animation-duration:15s}
+body>*:not(.flowers){position:relative;z-index:1}
 
-        /* Stats Cards */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-        .stat-card {
-            background: white;
-            padding: 25px;
-            border-radius: 16px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-            text-align: center;
-            transition: 0.3s;
-        }
-        .stat-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(142,68,173,0.2);
-        }
-        .stat-card i {
-            font-size: 40px;
-            margin-bottom: 15px;
-            background: linear-gradient(135deg, #8e44ad, #3498db);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .stat-card h3 {
-            font-size: 24px;
-            margin-bottom: 8px;
-            color: #2c3e50;
-        }
-        .stat-card p {
-            color: #95a5a6;
-            font-size: 14px;
-        }
+/* NAVBAR */
+.navbar{
+    background:#f7b2b7;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo{font-size:26px;font-weight:bold;color:#7a2e2e}
+.navbar ul{list-style:none;display:flex;gap:20px}
+.navbar a{
+    text-decoration:none;
+    color:#7a2e2e;
+    padding:8px 16px;
+    border-radius:20px;
+}
+.navbar a:hover{background:#ffd6db}
 
-        /* Quick Actions */
-        .actions {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        .action-btn {
-            background: white;
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-            text-align: center;
-            text-decoration: none;
-            color: #2c3e50;
-            transition: 0.3s;
-            border: 2px solid transparent;
-        }
-        .action-btn:hover {
-            transform: translateY(-10px);
-            border-color: #8e44ad;
-            box-shadow: 0 15px 35px rgba(142,68,173,0.25);
-        }
-        .action-btn i {
-            font-size: 48px;
-            margin-bottom: 20px;
-            color: #8e44ad;
-        }
-        .action-btn h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-        }
-        .action-btn p {
-            font-size: 14px;
-            color: #7f8c8d;
-        }
+/* HERO */
+.hero{text-align:center;padding:70px 40px}
+.hero h1{font-size:38px;color:#b04a4a}
+.hero p{max-width:700px;margin:15px auto;line-height:1.7}
 
-        @media (max-width: 992px) {
-            .container { flex-direction: column; }
-            .sidebar { width: 100%; padding: 20px; }
-            .main-content { padding: 20px; }
-        }
-    </style>
+/* CONTAINER */
+.container{padding:40px 80px}
+
+/* DASHBOARD */
+.dashboard h2{font-size:30px;color:#b04a4a}
+.dashboard-desc{margin:15px 0 35px;color:#7a5a55}
+.dashboard-list{display:flex;flex-direction:column;gap:22px}
+
+.dashboard-item{
+    background:#fff;
+    padding:26px 32px;
+    border-radius:30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 12px 28px rgba(0,0,0,.12);
+}
+.dashboard-item:hover{background:#fff0f3;transform:translateY(-4px)}
+
+.item-left{display:flex;gap:18px;align-items:center}
+.icon{font-size:34px}
+.item-desc{font-size:13px;color:#7a5a55}
+
+.item-btn{
+    background:#f28b94;
+    color:white;
+    padding:10px 24px;
+    border-radius:25px;
+    text-decoration:none;
+}
+
+/* ABOUT */
+.about{
+    margin-top:80px;
+    background:#ffe6e9;
+    padding:45px;
+    border-radius:35px;
+}
+
+/* FOOTER */
+footer{
+    margin-top:60px;
+    padding:20px;
+    text-align:center;
+    background:#f7b2b7;
+    color:#7a2e2e;
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
+<div class="flowers">
+    <div class="flower">🌸</div>
+    <div class="flower">🌺</div>
+    <div class="flower">🌷</div>
+    <div class="flower">🌸</div>
+    <div class="flower">🌺</div>
+</div>
 
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <div class="logo">
-            <i class="fas fa-shield-alt"></i>
-            <h2>SafeHer</h2>
-        </div>
+<nav class="navbar">
+    <div class="logo">SHECURITY</div>
+    <ul>
+    </div>
         <ul class="nav-menu">
-            <li><a href="/counsellor-dashboard" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+            <!-- <li><a href="/counsellor-dashboard" class="active"><i class="fas fa-home"></i> Dashboard</a></li> -->
             <li><a href="/mentalhealthsupport"><i class="fas fa-heart"></i> Mental Health Support</a></li>
             <li class="logout"><a href="/"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
         </ul>
     </div>
 
-    <!-- Main Content -->
-    <div class="main-content">
-        <div class="header">
-            <div class="welcome">
-                <h1>Welcome back, Dr. {{ c.Name }}</h1>
-                <p>You're making a difference in women's lives today</p>
-            </div>
-            <div class="profile-img">
-                {% with c.Name.split as parts %}
-                    {{ parts.0|slice:":1" }}{{ parts|last|slice:":1" }}
-                {% endwith %}
-            </div>
-        </div>
+    </ul>
+</nav>
 
-        <!-- Stats -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <i class="fas fa-users"></i>
-                <h3>48</h3>
-                <p>Women Helped This Month</p>
-            </div>
-            <div class="stat-card">
-                <i class="fas fa-clock"></i>
-                <h3>23</h3>
-                <p>Hours of Support Given</p>
-            </div>
-            <div class="stat-card">
-                <i class="fas fa-star"></i>
-                <h3>4.9</h3>
-                <p>Average Rating</p>
-            </div>
-            <div class="stat-card">
-                <i class="fas fa-comment-dots"></i>
-                <h3>5</h3>
-                <p>Active Chats Now</p>
-            </div>
-        </div>
+<section class="hero">
+    <h1>Empowering Women’s Safety</h1>
+    <p>Manage all safety services from one secure admin dashboard.</p>
+</section>
+
+<div class="container">
+
+<section class="dashboard">
+<h2>SHEcurity Dashboard</h2>
+<p class="dashboard-desc">Monitor and manage all SHECURITY services.</p>
+
+<div class="dashboard-list">
+
+<div class="dashboard-item">
+<div class="item-left"><span class="icon">🧠</span>
+<div><h4>Mental Health</h4><p class="item-desc">mentalhealth support</p></div>
+</div>
+<a href="/mentalhealthsupport" class="item-btn">View</a>
+</div>
 
 </div>
+</section>
+
+<section class="about">
+<h2>About SHECURITY</h2>
+<p>
+SHECURITY is a women safety platform that integrates emergency response,
+law enforcement, legal assistance, counselling, and academic support
+to ensure complete protection and empowerment.
+</p>
+</section>
+
+</div>
+
+<footer>
+© 2026 SHECURITY | Women Safety Platform
+</footer>
 
 </body>
 </html>

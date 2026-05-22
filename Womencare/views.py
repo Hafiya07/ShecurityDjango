@@ -98,7 +98,7 @@ class AddCollegePage(View):
     
 class CounsellorRegisterPage(View):
     def get(self, request):
-        return render(request, 'counsellor/CounsellorRegisterPage.html')
+        return render(request, 'counsellor/councereg.html')
     def post(self, request):
         c =CouncellorForm(request.POST)
         if c.is_valid():
